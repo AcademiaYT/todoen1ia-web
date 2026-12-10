@@ -540,6 +540,48 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
 .ck p{flex:1 1 auto;margin:0;line-height:1.3}.ck button{font:600 12.5px Inter,system-ui;border-radius:8px;padding:7px 10px;white-space:nowrap;cursor:pointer;border:1px solid #2C2C36;background:#1A1A21;color:#fff}.ck .ok{background:var(--red);border-color:var(--red)}
 @media(min-width:721px){.ck{bottom:20px}}
 </style>
+<style id="pro">/* PRO 11/12: acabado sobrio, sin efectos de plantilla */
+body::after{display:none!important}
+.grid-bg,.glow{display:none!important}
+.hero{background:linear-gradient(180deg,#0D0D10 0%,var(--bg) 70%)}
+h1,h2,h3{letter-spacing:-.025em}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+h2{font-weight:700}
+.final h2{font-weight:800}
+.btn{border-radius:10px;font-weight:600;transition:background .15s,border-color .15s}
+.btn-red{box-shadow:none;background:var(--red)}
+.btn-red:hover{background:#C9221A}
+.btn-red::after{display:none!important}
+.btn-ghost{background:transparent;border-color:#2E2E35}
+.pill{background:transparent;border-color:#2A2A30;color:#C9C9D0;font-size:13px;font-weight:500}
+.dot,.live i{animation:none!important;box-shadow:none!important}
+.hfloat{animation:none!important;backdrop-filter:none;background:#121216;box-shadow:0 8px 24px -12px rgba(0,0,0,.8)}
+.dot2{box-shadow:none}
+.app,.fx,.dpane,.plan.best{box-shadow:0 24px 60px -30px rgba(0,0,0,.85)!important}
+.dpane{background:#0E0E12!important}
+.adv .big{background:var(--bg2)!important}
+.card{border-radius:16px;transition:border-color .2s}
+.card::before{display:none!important}
+.card:hover{transform:none;border-color:#33333B}
+.num{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--red2);-webkit-text-stroke:0}
+.pnum,.det .num2{color:#2C2C33;-webkit-text-stroke:0}
+.fill,.meter i{background:var(--red)}
+.marq span::before{width:4px;height:4px;border-radius:50%;background:#4A4A52}
+.marq{color:#7A7A84;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.hot::after{animation:none!important;background:var(--red);opacity:.7}
+.plan.best{background:var(--bg2)!important;border-color:rgba(224,40,28,.55)}
+.ptag{border-radius:6px;font-weight:600;letter-spacing:.01em}
+.tag{border-radius:6px}
+.resimg{background:#0E0E12}
+.photo::after{display:none}
+.stabs button{border-radius:10px}
+.stabs button.act{background:#16161B;border-color:var(--red)}
+.fchips span{border-radius:8px;background:transparent;border-color:#2E2E35;color:#D4D4D8;font-weight:500}
+.dlist li::before,.plan li::before{border-radius:50%}
+summary::after{color:var(--mute);font-weight:300}
+.seg{height:3px}
+@media(max-width:720px){.det .dpane::after{background:linear-gradient(transparent,#0E0E12)}}
+</style>
 </head>
 <body>
 
@@ -631,7 +673,7 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
  <div class="head"><h2 class="rv">Elige tu plan. <span class="r">Empieza hoy.</span></h2><p class="lead rv">Todo TodoEn1 incluido en cualquier plan. Solo cambia cuánto ahorras.</p></div>
  <div class="plans">
   <div class="plan rv"><b class="pn">Mensual</b><div class="pp2"><strong>59 €</strong><span>/mes</span></div><small class="pt">Se cobra cada mes</small><a class="btn btn-ghost pbtn" data-plan="mensual" href="https://buy.stripe.com/dRmaEZ1Av4AqaLM2A6cZa07" target="_blank" rel="noopener">Empezar ahora</a></div>
-  <div class="plan best rv"><span class="ptag">⭐ Recomendado</span><b class="pn">Trimestral</b><div class="pp2"><strong>53 €</strong><span>/mes</span></div><small class="pt">159 € cada 3 meses · ahorras 10%</small><a class="btn btn-red mag pbtn" data-plan="trimestral" href="https://buy.stripe.com/aFa8wR1Av3wmaLM1w2cZa08" target="_blank" rel="noopener">Empezar ahora</a></div>
+  <div class="plan best rv"><span class="ptag">Recomendado</span><b class="pn">Trimestral</b><div class="pp2"><strong>53 €</strong><span>/mes</span></div><small class="pt">159 € cada 3 meses · ahorras 10%</small><a class="btn btn-red mag pbtn" data-plan="trimestral" href="https://buy.stripe.com/aFa8wR1Av3wmaLM1w2cZa08" target="_blank" rel="noopener">Empezar ahora</a></div>
   <div class="plan rv"><b class="pn">Anual</b><div class="pp2"><strong>49 €</strong><span>/mes</span></div><small class="pt">590 € al año · 2 meses gratis</small><a class="btn btn-ghost pbtn" data-plan="anual" href="https://buy.stripe.com/28EeVf3ID6Iy3jk5MicZa09" target="_blank" rel="noopener">Empezar ahora</a></div>
  </div>
  <div class="pinc">
