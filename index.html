@@ -493,6 +493,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .pinc span::before{content:"✓";color:var(--ok);font-weight:800}
 @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr);max-width:420px}.plan.best{order:-1}}
 
+.swh{display:none}
 /* v74 móvil limpio */
 @media(max-width:720px){
 nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
@@ -512,11 +513,15 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
 .founder h2{font-size:30px}
 .det .num2{display:none}
 #detalle .head .lead{display:none}
-.det:not(.open) .dpane{max-height:430px;overflow:hidden;position:relative}
-.det:not(.open) .dpane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,#0E0E13);pointer-events:none}
-.det:not(.open) .more{display:block!important}
-.det:not(.open) .dlist li:nth-child(n+2){display:none}
-.det.open .more{display:none!important}
+.det .dpane{position:relative}
+.det .dpane .pane{max-height:390px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.det .dpane .pane::-webkit-scrollbar{display:none}
+.det .dpane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#0E0E13);pointer-events:none;transition:opacity .3s}
+.det .dpane.end::after{opacity:0}
+.det .dpane .swh{display:block;position:absolute;right:12px;bottom:10px;z-index:2;font-size:12px;color:#E4E4E7;background:rgba(20,20,26,.9);border:1px solid #2C2C36;border-radius:20px;padding:4px 10px;pointer-events:none;transition:opacity .3s}
+.det .dpane.moved .swh{opacity:0}
+.det .more,.det .vs{display:none!important}
+.det .dlist li:nth-child(n+3){display:none}
 }
 @media(min-width:721px){.sdots,.swhint{display:none}}
 
@@ -722,7 +727,7 @@ const DET=[
   l:['<b>Todo desde la web, sin nada abierto</b>: se crea y se publica en la nube. Puedes apagar el PC y tus canales siguen publicando.','<b>Conectas tu canal una vez</b>: de forma segura y dentro de las normas de YouTube. Cada nicho publica en su propio canal.','<b>Todo en automático</b>: crea los vídeos y los programa con título, descripción, etiquetas, capítulos y miniatura, a la hora que elijas.','<b>A escala</b>: cualquier nicho y cualquier cantidad de canales y vídeos a la vez.','<b>Se adapta a tu forma de trabajar</b>: funciona igual si usas proxies para tus canales.','<b>O con un clic</b>: si prefieres revisarlo antes, publicas o programas cada vídeo tú mismo.','<b>Todo ordenado</b>: cada nicho tiene sus ideas, sus vídeos, su cola y el coste real de cada vídeo.'],
   no:'Horas creando, subiendo y programando a mano, canal por canal.',si:'Tus canales publican solos, con constancia, aunque no estés delante.'}];
 $('#dets').innerHTML=DET.map((d,i)=>`<article class="card det${i===0?' act':''}" id="det${i}"><div class="side2"><span class="num2">0${i+1}</span><h3>${d.t}${d.soon?' <span class="soonb">Próximamente</span>':''}</h3><p class="prom">${d.p}</p>${d.chips?`<div class="fchips">${d.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>
-<div><div class="dpane"><div class="dbar"><i></i><i></i><i></i><b>${PH[i].t}</b></div><div class="pane">${PANES[i]}</div></div><ul class="dlist">${d.l.map(x=>`<li><span>${x}</span></li>`).join('')}</ul><div class="vs"><div class="no"><small>A MANO</small>${d.no}</div><div class="si2"><small>CON TODOEN1</small>${d.si}</div></div><button class="more" type="button">Ver todo lo que incluye ↓</button>${i<5?`<button class="nextb" type="button" data-go="${i+1}">Siguiente: ${PH[i+1].t} →</button>`:''}</div></article>`).join('');
+<div><div class="dpane"><div class="dbar"><i></i><i></i><i></i><b>${PH[i].t}</b></div><div class="pane" data-lenis-prevent>${PANES[i]}</div><span class="swh">Desliza ↕</span></div><ul class="dlist">${d.l.map(x=>`<li><span>${x}</span></li>`).join('')}</ul><div class="vs"><div class="no"><small>A MANO</small>${d.no}</div><div class="si2"><small>CON TODOEN1</small>${d.si}</div></div><button class="more" type="button">Ver todo lo que incluye ↓</button>${i<5?`<button class="nextb" type="button" data-go="${i+1}">Siguiente: ${PH[i+1].t} →</button>`:''}</div></article>`).join('');
 document.addEventListener('click',e=>{const im=e.target.closest('.resimg.has img');if(im){const d=document.createElement('div');d.className='lbx';d.innerHTML=`<img src="${im.src}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}});
 {const T=[["", "Los vídeos salen con muy buena calidad"], ["", "Me analiza el nicho en un par de minutos. Antes me llevaba días"], ["", "Las ideas vienen validadas, ya no subo vídeos a ver si funcionan"], ["", "He dejado de pagar varias herramientas que pagaba cada mes"], ["", "Antes se me iba la tarde editando un vídeo. Ahora me lo encuentro hecho"], ["", "Llevaba semanas sin saber qué nicho elegir y por fin tengo uno claro"], ["", "Se publica solo aunque yo esté trabajando o con mis cosas"], ["", "Lo compagino con mi trabajo y los estudios. Como lo hace casi todo la IA, me quita muy poco tiempo"], ["", "Lo tengo todo en un sitio, sin saltar de una herramienta a otra"], ["", "Llevo varios canales a la vez sin volverme loco"]];
  const card=t=>`<div class="tqc"><small class="tql">Lo que más nos dicen</small><p>${t[1]}</p></div>`;
@@ -753,6 +758,8 @@ document.addEventListener('click',e=>{const im=e.target.closest('.resimg.has img
  if(GA){const g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtm.js?id='+GA;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date())}};
  let v=null;try{v=localStorage.getItem('ck')}catch(e){}
  if(location.hostname.endsWith('todoen1ia.com')){if(v==='1')load();else if(v!=='0'){const b=document.createElement('div');b.className='ck';b.innerHTML='<p>Usamos cookies para medir visitas.</p><button class="no">Rechazar</button><button class="ok">Aceptar</button>';document.body.appendChild(b);b.onclick=e=>{const ok=e.target.classList.contains('ok');if(!e.target.closest('button'))return;try{localStorage.setItem('ck',ok?'1':'0')}catch(_){}b.remove();if(ok)load()}}}}
+
+{if(matchMedia('(max-width:720px)').matches){document.querySelectorAll('.det .dpane').forEach(d=>{const p=d.querySelector('.pane');p.addEventListener('scroll',()=>{d.classList.add('moved');d.classList.toggle('end',p.scrollTop+p.clientHeight>=p.scrollHeight-4)},{passive:true})})}}
 const FQ=[
  ['¿Qué necesito para empezar?','Una cuenta de YouTube y tu propia cuenta de IA para el trabajo creativo; la web te explica cómo conectarla en el primer paso. Nada más.'],
  ['¿Es legal? ¿Me puede dar problemas con YouTube o Google?','Es totalmente legal. Conectas tu canal de forma segura y cada vídeo es original, sin copiar a nadie, siguiendo las políticas de YouTube para monetizar. Todo el proceso está revisado para que tu canal no tenga problemas.'],
