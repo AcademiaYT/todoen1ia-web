@@ -520,6 +520,17 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
 .det .dpane.moved .swh{opacity:0}
 .det .more{display:none!important}
 .det .dlist li{display:grid!important}
+.det .prom{font-size:16.5px!important;line-height:1.5!important}
+.det .fchips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-4px}
+.det .fchips::-webkit-scrollbar{display:none}
+.det .fchips span{display:inline-block!important;white-space:nowrap;flex:0 0 auto}
+.det .dlist{gap:0!important;margin-top:4px}
+.det .dlist li{padding:13px 0;border-top:1px solid #1F1F26;grid-template-columns:22px minmax(0,1fr)!important}
+.det .dlist li:first-child{border-top:0}
+.det .dlist li b{display:block;color:#fff;font-size:15.5px;line-height:1.35;margin-bottom:3px}
+.det .dlist li .dd{display:block;color:#A9A9B3;font-size:14.5px;line-height:1.5}
+.det .vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;margin-top:16px}
+.det .vs>div{padding:12px 12px!important;font-size:13.5px!important;line-height:1.45!important}
 .det .vs{display:grid!important}
 
 }
@@ -760,6 +771,8 @@ document.addEventListener('click',e=>{const im=e.target.closest('.resimg.has img
  if(location.hostname.endsWith('todoen1ia.com')){if(v==='1')load();else if(v!=='0'){const b=document.createElement('div');b.className='ck';b.innerHTML='<p>Usamos cookies para medir visitas.</p><button class="no">Rechazar</button><button class="ok">Aceptar</button>';document.body.appendChild(b);b.onclick=e=>{const ok=e.target.classList.contains('ok');if(!e.target.closest('button'))return;try{localStorage.setItem('ck',ok?'1':'0')}catch(_){}b.remove();if(ok)load()}}}}
 
 {if(matchMedia('(max-width:720px)').matches){document.querySelectorAll('.det .dpane').forEach(d=>{const p=d.querySelector('.pane');p.addEventListener('scroll',()=>{d.classList.add('moved');d.classList.toggle('end',p.scrollTop+p.clientHeight>=p.scrollHeight-4)},{passive:true})})}}
+
+{if(matchMedia('(max-width:720px)').matches){document.querySelectorAll('.det .dlist li>span').forEach(sp=>{const b=sp.querySelector('b');if(!b||sp.firstElementChild!==b||sp.querySelector('.dd'))return;const rest=document.createElement('span');rest.className='dd';let n=b.nextSibling;while(n){const nx=n.nextSibling;rest.appendChild(n);n=nx}rest.innerHTML=rest.innerHTML.replace(/^\s*[:,]\s*/,'');const t=rest.innerHTML;rest.innerHTML=t.charAt(0).toUpperCase()+t.slice(1);sp.appendChild(rest)})}}
 const FQ=[
  ['¿Qué necesito para empezar?','Una cuenta de YouTube y tu propia cuenta de IA para el trabajo creativo; la web te explica cómo conectarla en el primer paso. Nada más.'],
  ['¿Es legal? ¿Me puede dar problemas con YouTube o Google?','Es totalmente legal. Conectas tu canal de forma segura y cada vídeo es original, sin copiar a nadie, siguiendo las políticas de YouTube para monetizar. Todo el proceso está revisado para que tu canal no tenga problemas.'],
