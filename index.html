@@ -509,10 +509,8 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
 .sdots i.on{width:20px;background:var(--red)}
 .swhint{display:block;text-align:center;color:var(--dim);font-size:13px;margin-top:8px}
 .founder .photo{height:240px!important}.founder .photo img{object-position:center 72%}
-.founder .lead.xtra{display:none}
 .founder h2{font-size:30px}
 .det .num2{display:none}
-#detalle .head .lead{display:none}
 .det .dpane{position:relative}
 .det .dpane .pane{max-height:390px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .det .dpane .pane::-webkit-scrollbar{display:none}
@@ -520,8 +518,10 @@ nav{top:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!import
 .det .dpane.end::after{opacity:0}
 .det .dpane .swh{display:block;position:absolute;right:12px;bottom:10px;z-index:2;font-size:12px;color:#E4E4E7;background:rgba(20,20,26,.9);border:1px solid #2C2C36;border-radius:20px;padding:4px 10px;pointer-events:none;transition:opacity .3s}
 .det .dpane.moved .swh{opacity:0}
-.det .more,.det .vs{display:none!important}
-.det .dlist li:nth-child(n+3){display:none}
+.det .more{display:none!important}
+.det .dlist li{display:grid!important}
+.det .vs{display:grid!important}
+
 }
 @media(min-width:721px){.sdots,.swhint{display:none}}
 
